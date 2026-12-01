@@ -6,6 +6,23 @@
   <title>PLV Labs — Software que trabalha para pequenos negócios</title>
   <meta name="description" content="PLV Labs é uma startup brasileira que desenvolve soluções de software com IA para pequenos negócios. Conheça nossos produtos: Kiso e OrçamentoZap." />
   <meta name="google-site-verification" content="__eIVo750SszP6uq_YplLlymilkzy3oByRK8m4KMHM4" />
+  <link rel="canonical" href="https://plvlabs.com.br/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PLV Labs" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="PLV Labs — Software que trabalha para pequenos negócios" />
+  <meta property="og:description" content="PLV Labs é a empresa brasileira por trás do Kiso e do OrçamentoZap. Software com IA para pequenos negócios: gestão de aluguéis e orçamentos pelo WhatsApp." />
+  <meta property="og:url" content="https://plvlabs.com.br/" />
+  <meta property="og:image" content="https://plvlabs.com.br/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PLV Labs — software que trabalha para quem trabalha" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PLV Labs — Software que trabalha para pequenos negócios" />
+  <meta name="twitter:description" content="PLV Labs é a empresa brasileira por trás do Kiso e do OrçamentoZap. Software com IA para pequenos negócios." />
+  <meta name="twitter:image" content="https://plvlabs.com.br/og-image.png" />
+  <meta name="twitter:image:alt" content="PLV Labs — software que trabalha para quem trabalha" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -685,7 +702,96 @@
 
       .footer-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
     }
+
+    /* ── PRODUCT FACTS ── */
+    .product-facts {
+      display: grid;
+      gap: 16px;
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(237, 224, 196, 0.12);
+      list-style: none;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--cream-400);
+      max-width: 760px;
+    }
+
+    .product-facts a {
+      color: var(--cream-100);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(237, 224, 196, 0.35);
+      transition: border-color var(--transition);
+    }
+
+    .product-facts a:hover { border-color: var(--cream-100); }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://plvlabs.com.br/#organization",
+        "name": "PLV Labs",
+        "legalName": "PLV LABS LTDA",
+        "taxID": "66.394.393/0001-73",
+        "url": "https://plvlabs.com.br/",
+        "description": "PLV Labs é uma empresa brasileira que desenvolve soluções de software com inteligência artificial para pequenos negócios. Seus produtos são o Kiso, para gestão de aluguéis, e o OrçamentoZap, para orçamentos enviados pelo WhatsApp.",
+        "slogan": "Software que trabalha para quem trabalha",
+        "email": "contato@plvlabs.com.br",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://plvlabs.com.br/logo.png",
+          "width": 512,
+          "height": 512,
+          "caption": "PLV Labs"
+        },
+        "image": "https://plvlabs.com.br/og-image.png",
+        "sameAs": [
+          "https://linkedin.com/company/plvlabs"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://plvlabs.com.br/#website",
+        "url": "https://plvlabs.com.br/",
+        "name": "PLV Labs",
+        "inLanguage": "pt-BR",
+        "publisher": {
+          "@id": "https://plvlabs.com.br/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://plvlabs.com.br/#kiso",
+        "name": "Kiso",
+        "url": "https://usekiso.com.br/",
+        "description": "Kiso é a forma mais simples de receber aluguel via PIX e boleto, lembrar inquilinos pelo WhatsApp e ver tudo em um painel. Feita para o proprietário individual brasileiro.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "iOS, Android",
+        "inLanguage": "pt-BR",
+        "publisher": {
+          "@id": "https://plvlabs.com.br/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://plvlabs.com.br/#orcamentozap",
+        "name": "OrçamentoZap",
+        "alternateName": "Orçamento Zap",
+        "url": "https://orcamentozap.com.br/",
+        "description": "OrçamentoZap envia orçamentos profissionais pelo WhatsApp, com gestão de clientes, orçamentos e cobranças via PIX. Feito para prestadores de serviço.",
+        "applicationCategory": "BusinessApplication",
+        "inLanguage": "pt-BR",
+        "publisher": {
+          "@id": "https://plvlabs.com.br/#organization"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -752,7 +858,7 @@
       <div class="products-grid">
 
         <!-- Kiso -->
-        <a href="#" class="product-card">
+        <a href="https://usekiso.com.br/?utm_source=plvlabs&amp;utm_medium=organic&amp;utm_campaign=site_plv" class="product-card">
           <div class="product-card-glow" style="background: #1A6649;"></div>
           <div class="product-tag">
             <span class="product-tag-dot" style="background: #4ADE80;"></span>
@@ -790,7 +896,7 @@
         </a>
 
         <!-- OrçamentoZap -->
-        <a href="https://orcamentozap.com.br" class="product-card">
+        <a href="https://orcamentozap.com.br/?utm_source=plvlabs&amp;utm_medium=organic&amp;utm_campaign=site_plv" class="product-card">
           <div class="product-card-glow" style="background: #25D366;"></div>
           <div class="product-tag">
             <span class="product-tag-dot" style="background: #25D366;"></span>
@@ -828,6 +934,17 @@
         </a>
 
       </div>
+
+      <ul class="product-facts">
+        <li>
+          <a href="https://usekiso.com.br/?utm_source=plvlabs&amp;utm_medium=organic&amp;utm_campaign=site_plv">Kiso</a>
+          é a forma mais simples de receber aluguel via PIX e boleto, lembrar inquilinos pelo WhatsApp e ver tudo em um painel — feita para o proprietário individual brasileiro.
+        </li>
+        <li>
+          <a href="https://orcamentozap.com.br/?utm_source=plvlabs&amp;utm_medium=organic&amp;utm_campaign=site_plv">OrçamentoZap</a>
+          envia orçamentos profissionais pelo WhatsApp, com gestão de clientes, orçamentos e cobranças via PIX — feito para prestadores de serviço.
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -913,6 +1030,8 @@
       <ul class="footer-links">
         <li><a href="#produtos">Produtos</a></li>
         <li><a href="#missao">Sobre</a></li>
+        <li><a href="https://usekiso.com.br/?utm_source=plvlabs&amp;utm_medium=organic&amp;utm_campaign=site_plv">Kiso</a></li>
+        <li><a href="https://orcamentozap.com.br/?utm_source=plvlabs&amp;utm_medium=organic&amp;utm_campaign=site_plv">OrçamentoZap</a></li>
         <li><a href="/privacidade">Privacidade</a></li>
         <li><a href="/termos">Termos</a></li>
         <li><a href="/exclusao-de-conta">Excluir conta</a></li>

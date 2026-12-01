@@ -41,3 +41,21 @@ are the static HTML in `kiso/`, `orcamentozap/` and `payflo/` plus the three roo
   page, or when a placeholder is left behind.
 - A new product needs a folder with the three pages and an entry in `legal_standard.json`.
   The suite fails on a product folder that the manifest does not list.
+
+## Entity, canonicals and crawler signals
+
+The home page is the entity record search engines and answer engines read: canonical, Open
+Graph / Twitter tags, the `Organization` JSON-LD graph and the links to both products. The
+legal pages must canonicalise to their own URL — pointing them at the home tells a crawler
+they are copies of it.
+
+- After changing any published page, run `python3 scripts/update_sitemap_lastmod.py` so the
+  sitemap carries the real change date instead of a hand-typed one (`ls -l`-style dates lie,
+  and a `lastmod` that never moves is a signal crawlers learn to ignore).
+- `tests/test_seo_entity.py` fails when the home loses its canonical, its social tags or the
+  JSON-LD graph, when a product link is dead or loses the `utm_medium=organic` parameters,
+  when a legal page canonicalises to another URL, when `llms.txt` stops naming the entity and
+  the products, or when a `lastmod` is older than the last change to the page.
+- The social image is `og-image.png` (1200×630) and the entity logo is `logo.png`
+  (512×512); both are checked in, so replacing them is a normal commit.
+

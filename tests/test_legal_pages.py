@@ -31,7 +31,10 @@ DOMAINS = {
 
 REQUIRED_PAGES = ("privacidade.html", "termos.html", "exclusao-de-conta.html")
 
-URL_PATTERN = re.compile(r"https://(?:plvlabs\.com\.br|consistencylabs\.dev)/[A-Za-z0-9\-/]*")
+URL_PATTERN = re.compile(r"https://(?:plvlabs\.com\.br|consistencylabs\.dev)/[A-Za-z0-9\-/.]*")
+
+# Assets referenced by absolute URL (og:image, logo, sitemap, llms.txt) are not pages.
+ASSET_SUFFIXES = (".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico", ".xml", ".txt", ".pdf")
 
 
 def strip_tags(html):
@@ -154,6 +157,8 @@ class LegalPagesTest(unittest.TestCase):
                 continue
             html = page.read_text(encoding="utf-8")
             for url in legal_urls(html):
+                if url.lower().endswith(ASSET_SUFFIXES):
+                    continue
                 target = url_to_file(url)
                 if not target.exists():
                     failures.append(f"{page.relative_to(ROOT)} -> {url} (no {target.relative_to(ROOT)})")

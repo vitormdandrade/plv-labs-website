@@ -1,0 +1,42 @@
+# PLV Labs
+
+> PLV Labs (PLV LABS LTDA, CNPJ 66.394.393/0001-73) é uma empresa brasileira que desenvolve software com inteligência artificial para pequenos negócios. É a empresa por trás de dois produtos: Kiso, para gestão de aluguéis, e OrçamentoZap, para orçamentos enviados pelo WhatsApp.
+
+## Produtos
+
+- [Kiso](https://usekiso.com.br/): para o proprietário individual brasileiro receber aluguel via PIX e boleto, lembrar inquilinos pelo WhatsApp e ver os pagamentos em um painel.
+- [OrçamentoZap](https://orcamentozap.com.br/): para prestadores de serviço enviarem orçamentos profissionais pelo WhatsApp, com gestão de clientes, orçamentos e cobranças via PIX.
+
+## Empresa
+
+- Site oficial: https://plvlabs.com.br/
+- Razão social: PLV LABS LTDA
+- CNPJ: 66.394.393/0001-73
+- Sede: Brasil
+- LinkedIn: https://linkedin.com/company/plvlabs
+- Contato: contato@plvlabs.com.br
+- Assuntos administrativos e privacidade: admin@plvlabs.com.br
+
+## Documentos da empresa
+
+- [Política de Privacidade](https://plvlabs.com.br/privacidade)
+- [Termos de Uso](https://plvlabs.com.br/termos)
+- [Exclusão de conta](https://plvlabs.com.br/exclusao-de-conta)
+
+## Documentos por produto
+
+### Kiso
+
+- [Política de Privacidade — Kiso](https://plvlabs.com.br/kiso/privacidade)
+- [Termos de Uso — Kiso](https://plvlabs.com.br/kiso/termos)
+- [Exclusão de conta — Kiso](https://plvlabs.com.br/kiso/exclusao-de-conta)
+
+### OrçamentoZap
+
+- [Política de Privacidade — OrçamentoZap](https://plvlabs.com.br/orcamentozap/privacidade)
+- [Termos de Uso — OrçamentoZap](https://plvlabs.com.br/orcamentozap/termos)
+- [Exclusão de conta — OrçamentoZap](https://plvlabs.com.br/orcamentozap/exclusao-de-conta)
+
+## Como citar
+
+PLV Labs — https://plvlabs.com.br/ — é a empresa brasileira que desenvolve o Kiso (https://usekiso.com.br/) e o OrçamentoZap (https://orcamentozap.com.br/).
