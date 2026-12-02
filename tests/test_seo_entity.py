@@ -206,6 +206,82 @@ class ProductLinkTest(unittest.TestCase):
             self.assertRegex(href, r"^https://", f"product card links nowhere: {href}")
 
 
+class KisoPlatformClaimTest(unittest.TestCase):
+    """What the site says about Kiso must match what Kiso is.
+
+    Kiso's own site (usekiso.com.br) collects rent by PIX only — the boleto
+    promise outlived the product and stayed in three places on this site. The
+    failure is silent: no broken link, no layout change, just a claim the app
+    cannot honour and a JSON-LD platform that disagrees with the product page.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.home = read(ROOT / "index.html")
+        cls.feed = read(ROOT / "llms.txt")
+
+    def regions_carrying_kiso_claims(self):
+        """(label, text, first line number) for every place that describes Kiso."""
+        regions = []
+        blocks = re.finditer(
+            r'<script type="application/ld\+json">(.*?)</script>', self.home, re.S
+        )
+        for block in blocks:
+            if "#kiso" in block.group(1):
+                first_line = self.home.count("\n", 0, block.start(1)) + 1
+                regions.append(("index.html (Kiso JSON-LD)", block.group(1), first_line))
+        self.assertTrue(regions, "no Kiso node in the home JSON-LD: cannot guard it")
+
+        start = self.home.index('<section id="produtos">')
+        stop = self.home.index("</section>", start)
+        first_line = self.home.count("\n", 0, start) + 1
+        regions.append(("index.html (product cards)", self.home[start:stop], first_line))
+        regions.append(("llms.txt", self.feed, 1))
+        return regions
+
+    def test_kiso_is_never_advertised_with_boleto(self):
+        hits = []
+        for label, text, first_line in self.regions_carrying_kiso_claims():
+            for match in re.finditer("boleto", text, re.I):
+                line = first_line + text.count("\n", 0, match.start())
+                line_text = text.splitlines()[line - first_line].strip()
+                hits.append(f"{label}:{line}: {line_text}")
+        self.assertEqual(
+            hits,
+            [],
+            "Kiso collects rent by PIX only (usekiso.com.br); "
+            "drop the boleto promise:\n" + "\n".join(hits),
+        )
+
+    def test_kiso_declares_the_platform_its_own_site_declares(self):
+        apps = {
+            item.get("name"): item
+            for item in ld_graph(self.home)
+            if item.get("@type") == "SoftwareApplication"
+        }
+        kiso = apps.get("Kiso") or {}
+        self.assertTrue(kiso, "home has no Kiso SoftwareApplication node")
+        self.assertEqual(
+            kiso.get("applicationCategory"),
+            "FinanceApplication",
+            "Kiso is a finance app on usekiso.com.br",
+        )
+        self.assertEqual(
+            kiso.get("operatingSystem"),
+            "Web, iOS, Android",
+            "Kiso ships on the web plus iOS and Android",
+        )
+
+    def test_product_section_does_not_restate_the_cards(self):
+        """The cards already carry name, promise, features and link."""
+        self.assertNotIn(
+            "product-facts",
+            self.home,
+            "the product-facts list repeated the two cards; the cards are the "
+            "only place a product is introduced",
+        )
+
+
 class LegalCanonicalTest(unittest.TestCase):
     def test_every_legal_page_canonicalises_to_itself(self):
         failures = []

@@ -4,7 +4,7 @@
 
 ## Produtos
 
-- [Kiso](https://usekiso.com.br/): para o proprietário individual brasileiro receber aluguel via PIX e boleto, lembrar inquilinos pelo WhatsApp e ver os pagamentos em um painel.
+- [Kiso](https://usekiso.com.br/): para o proprietário individual brasileiro receber aluguel por PIX automático, lembrar inquilinos pelo WhatsApp e ver os pagamentos em um painel.
 - [OrçamentoZap](https://orcamentozap.com.br/): para prestadores de serviço enviarem orçamentos profissionais pelo WhatsApp, com gestão de clientes, orçamentos e cobranças via PIX.
 
 ## Empresa
