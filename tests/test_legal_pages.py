@@ -22,7 +22,11 @@ DOMAINS = {
         "other_company_tokens": ["Consistency Labs", "45.394.272/0001-51"],
     },
     "https://consistencylabs.dev": {
-        "legal": "Vitor Machado de Andrade Consultoria em Marketing LTDA",
+        # The owner decided that customer-facing legal text names the brand and
+        # the CNPJ, never the registered company name, until the company rename
+        # completes. The pages are checked for the brand; the registered name is
+        # no longer the string a reviewer should find there.
+        "legal": "Consistency Labs",
         "cnpj": "45.394.272/0001-51",
         "email": "admin@consistencylabs.dev",
         "other_company_tokens": ["PLV LABS", "66.394.393/0001-73"],
